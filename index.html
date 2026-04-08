@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprovação de Nomes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f0f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #6b4c7b;
+    }
+
+    textarea {
+      width: 90%;
+      max-width: 400px;
+      height: 120px;
+      border-radius: 12px;
+      border: 1px solid #cbb6d9;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #6b4c7b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    .card {
+      width: 300px;
+      height: 200px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #5a3e36;
+      position: absolute;
+    }
+
+    .buttons {
+      margin-top: 220px;
+    }
+
+    #result {
+      margin-top: 20px;
+      width: 90%;
+      max-width: 400px;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      color: #5a3e36;
+    }
+  </style>
+</head>
+<body>
+  <h1>Aprovar Nomes</h1>
+
+  <textarea id="inputNames" placeholder="Digite até 200 nomes, um por linha"></textarea>
+  <button onclick="start()">Iniciar</button>
+
+  <div id="cardContainer"></div>
+
+  <div class="buttons" id="actionButtons" style="display:none;">
+    <button onclick="approve()">Aprovar</button>
+    <button onclick="reject()">Reprovar</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    let names = [];
+    let index = 0;
+    let approved = [];
+
+    function start() {
+      const input = document.getElementById('inputNames').value;
+      names = input.split('\n').map(n => n.trim()).filter(n => n);
+
+      if (names.length === 0 || names.length > 200) {
+        alert('Insira entre 1 e 200 nomes');
+        return;
+      }
+
+      document.getElementById('actionButtons').style.display = 'block';
+      index = 0;
+      approved = [];
+      showCard();
+    }
+
+    function showCard() {
+      const container = document.getElementById('cardContainer');
+      container.innerHTML = '';
+
+      if (index >= names.length) {
+        showResult();
+        return;
+      }
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.textContent = names[index];
+      container.appendChild(card);
+    }
+
+    function approve() {
+      approved.push(names[index]);
+      index++;
+      showCard();
+    }
+
+    function reject() {
+      index++;
+      showCard();
+    }
+
+    function showResult() {
+      document.getElementById('actionButtons').style.display = 'none';
+      document.getElementById('cardContainer').innerHTML = '';
+      document.getElementById('result').innerHTML = '<strong>Aprovados:</strong><br>' + approved.join('<br>');
+    }
+  </script>
+</body>
+</html>
